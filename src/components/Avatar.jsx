@@ -1,23 +1,24 @@
-import {useContext} from "react";
-import {ShmitterContext} from "../utils/context.js";
+import {useDispatch, useSelector} from "react-redux";
+import { changeAvatar, changeName } from "../actions/userActions.js";
 
 const Avatar = ({size}) => {
-    const {user, changeAvatar, changeName} = useContext(ShmitterContext);
+    const {name, avatar} = useSelector(state => state.user);
+    const dispatch = useDispatch();
 
     return (
         <img
             onClick={() => {
                 const url = prompt('Enter avatar url');
-                changeAvatar(url);
+                dispatch(changeAvatar(url));
             }}
             onContextMenu={e => {
                 e.preventDefault();
                 const newName = prompt('Enter new name');
-                changeName(newName);
+                dispatch(changeName(newName));
             }}
             className={`user-avatar ${size ?? ''}`}
-            src={user.avatar}
-            alt={user.name}
+            src={avatar}
+            alt={name}
         />
     )
 }
