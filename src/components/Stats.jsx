@@ -1,7 +1,7 @@
 import Avatar from "./Avatar.jsx";
 import {useSelector} from "react-redux";
 import {useDispatch} from "react-redux";
-import {changeStats} from "../actions/statsActions.js";
+import {changeStats} from "../features/stats/statsSlice.js";
 // import {shallowEqual} from "react-redux";
 
 const Stats = () => {
@@ -23,17 +23,17 @@ const Stats = () => {
             </div>
             <div className={'stats'}>
                 <div
-                    onClick={() => dispatch(changeStats('followers', 1))}
+                    onClick={() => dispatch(changeStats({statsType: 'followers', sum: 1}))}
                     onContextMenu={e => {
                         e.preventDefault();
-                        dispatch(changeStats('followers', -1))
+                        dispatch(changeStats({statsType: 'followers', sum: -1}))
                     }}
                 >Followers: {followers}</div>
                 <div
-                    onClick={() => dispatch(changeStats('following', 1))}
+                    onClick={() => dispatch(changeStats({statsType: 'following', sum: 1}))}
                     onContextMenu={e => {
                         e.preventDefault();
-                        dispatch(changeStats('following', -1))
+                        dispatch(changeStats({statsType: 'following', sum: -1}))
                     }}
                 >Following: {following}</div>
             </div>
